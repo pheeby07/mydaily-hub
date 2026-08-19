@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    the entire body part as a container div
+    <div class="container">
+        navigation bar header part
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo"> My Daily Hub</h1>
+
+            <nav class="nav-tabs">
+                <button class="nav-btn active" onclick="navigateTo('home')">Home</button>
+                <button class="nav-btn" onclick="navigateTo('account')">Account</button>
+                <button class="nav-btn" onclick="navigateTo('notes')">Notes</button>
+                <button class="nav-btn" onclick="navigateTo('events')">Events</button>
+            </nav>
+            </div>
+    </header>
+    .......the main part of the body.......
+    <main class="main-content">
+        <section id="home" class="tab-content active">
+            <div class="card">
+                <h2>Welcome to My Daily Hub</h2>
+                <p>This is your personal space to manage your daily activities, notes, and events.</p>
+            </div>
+        </section>
+        ......account tab......
+        <section id="account" class="tab-content">
+            .....account details and settings......
+            <h3>My Account</h3>
+            <p>Manage your account settings and preferences.</p>
+            <div class="card">
+                <h4>Account Details</h4>
+                <p>Username: </p>
+                <p>Email: </p>
+                <p>Email password</p>
+                <div id="auth-section" class="auth-section">
+                    <div class="form-group">
+                        <label for="username">username</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    .....login and sign up part....
+                    <div class="form-group">
+                        <button id="login-button">Login</button>
+                        <button id="signup-button">Sign Up</button>
+                    </div>
+                </div>
+                ...........after log in...........
+                <div id="profile-section" class="profile-section hidden">
+                    .....profile part header........
+                    <h3>My Profile</h3>
+                    <p>Manage your profile information.</p>
+                    <div class="profile-header">
+                        <img id="profile-image" src="" alt="Profile Image">
+                        <div class="profile-info">
+                            <h4 id="profile-username">User name</h4>
+                            <p id="profile-email">user@email.com</p>
+                        </div>
+                        <div class="profile-stats">
+                            event and notes counter
+                            <div class="stat">
+                                <span class="stat-value" id="notes-count">0</span>
+                                <span class="stat-label">Notes</span>
+                            </div>
+
+                            <div class="stat">
+                                <span class="stat-value" id="events-count">0</span>
+                                <span class="stat-label">Events</span>
+                            </div>
+                            <button id="logout-button" class="btn btn-danger">Logout</button>
+                        </div>
+        </section>
+                        ....NOTES section part........
+                        <section id="notes" class="tab-content">
+                            <div class="notes-section">
+                            <h4>My Notes</h4>
+                                <div class="card">
+                                    <h2>Note Title</h2>
+                                    <div class="notes-input">
+                                        <input type="text" id="note-title" name="note-title" placeholder="Note Title">
+                                        <textarea placeholder="Write your note here..."></textarea>
+                                        <button id="add-note-button" class="btn btn-primary">Add Note</button>
+                                    </div>
+                                    <div id="notes-list" class="notes-list">
+                                    </div>
+                                </div>
+                            </div>
+                                    the EVENTS part//
+                                    <section id="events" class="tab-content">
+                                        <h3>My Events</h3>
+                                        <p>Manage your events and schedules.</p>
+                                        <div class="card">
+                                            <h4>Event List</h4>
+                                            <select id="event-category">
+
+                                                <option value="work">Work</option>
+                                                <option value="personal">Personal</option>
+                                                <option value="birthday">Birthday</option>
+                                                <option value="meeting">Meeting</option>
+                                                <option value="other">Other</option>
+                                            </select>
+                                            <div class="event-input">
+                                                <input type="text" id="event-title" name="event-title"
+                                                    placeholder="Event Title">
+                                                <input type="datetime-local" id="event-datetime"
+                                                    name="event-datetime">
+                                                    <button id="add-event-button" class="btn btn-primary">Add Event</button>
+                                            </div>
+                                            <div id="events-list" class="events-list">
+                                                <div class="card">
+                                                    <h2>Event Title</h2>
+                                                    <p>Event date goes here...</p>
+                                                    <div class="event-actions">
+                                                        <button class="btn btn-primary">Save</button>
+                                                        <button class="btn btn-danger">Delete</button>
+                                                    </div>
+                                                </div>
+                                                THE CALENDER PART(event input and display part)
+                                                    <div class="card">
+                                                        <h2>My Events</h2>
+                                                    </div>
+                                                    <div class="event-input">
+                                                        <input type="text" id="event-title" name="event-title"
+                                                            placeholder="Event Title">
+                                                        <button id="add-event-button" class="btn btn-primary">Add
+                                                            Event</button>
+                                                        <input type="datetime-local" id="event-datetime"
+                                                            name="event-datetime">
+                                                        <select id="event-category">
+                                                            <option value="work">Work</option>
+                                                            <option value="personal">Personal</option>
+                                                            <option value="birthday">Birthday</option>
+                                                            <option value="meeting">Meeting</option>
+                                                            <option value="other">Other</option>
+                                                        </select>
+                                                    </div>
+                                                    ///diplay the events in a list or calendar view///
+                                                    <div id="events-list" class="events-list">
+                                            </div>
+
+                                    </section>
+                                </div>
+                            </div>
+                        </div>
+
+    </main>
+
+    </div>
+
+    </div>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
