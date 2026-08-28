@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <img src="{{ url_for('static', filename='logo.png') }}" width="100" height="100" alt="My Daily Hub Logo">
+                    <span>My Daily Hub</span>
+                </h1>
+
+                <div class="notification-area">
+                    <button id="notification-button" class="notification-button" aria-label="Open notifications"
+                        aria-expanded="false">
+                        <span aria-hidden="true">&#128276;</span>
+                        <span id="notification-count" class="notification-count hidden">0</span>
+                    </button>
+                    <div id="notification-panel" class="notification-panel hidden" aria-live="polite">
+                        <div class="notification-header">
+                            <strong>Notifications</strong>
+                            <button id="clear-notifications-button" class="text-button">Clear all</button>
+                        </div>
+                        <div id="notifications-list"></div>
+                    </div>
+                </div>
+                <div class="menu-area">
+                    <button id="menu-button" class="menu-button" type="button" aria-label="Open account menu"
+                        aria-expanded="false">
+                        <span aria-hidden="true">&#8942;</span>
+                    </button>
+                    <div id="menu-panel" class="menu-panel hidden">
+                        <div class="menu-section">
+                            <button id="account-menu-button" type="button" aria-expanded="false">Account</button>
+                            <div id="account-submenu" class="account-submenu hidden">
+                                <button id="switch-account-button" type="button">Switch accounts</button>
+                            </div>
+                        </div>
+                        <button id="settings-menu-button" type="button">Settings</button>
+                        <button id="menu-logout-button" type="button">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="app-body">
+            <aside class="sidebar">
+                <nav class="nav-tabs" aria-label="Main navigation">
+                    <button class="nav-btn active" onclick="navigateTo('home')">Home</button>
+                    <button class="nav-btn" onclick="navigateTo('notes')">Notes</button>
+                    <button class="nav-btn" onclick="navigateTo('events')">Events</button>
+                    <button class="nav-btn" onclick="navigateTo('medications')">Medications</button>
+                </nav>
+            </aside>
+
+            <main class="main-content">
+                <section id="home" class="tab-content active">
+                    <div class="card welcome-card">
+                        <h2>Welcome to My Daily Hub</h2>
+                        <p>This is your personal space to manage your daily activities, notes, and events.</p>
+                    </div>
+                    <div class="card weather-card">
+                        <div class="section-heading">
+                            <div>
+                                <h3>Today's Weather</h3>
+                                <p id="weather-location">Detecting your location...</p>
+                            </div>
+                            <span id="weather-icon" class="weather-icon" aria-hidden="true">&#9729;</span>
+                        </div>
+                        <div class="weather-controls">
+                            <span id="weather-status">Loading weather...</span>
+                        </div>
+                        <div id="weather-result" class="weather-result">Allow location access to load weather.</div>
+                    </div>
+                </section>
+                <section id="account" class="tab-content">
+                    <h3>My Account</h3>
+                    <p>Manage your account settings and preferences.</p>
+                    <div class="card">
+                        <h4>Account Details</h4>
+                        <div id="auth-section" class="auth-section">
+                            <div class="form-group">
+                                <label for="username">username</label>
+                                <input type="text" id="username" name="username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" name="password" required>
+                            </div>
+                            <div id="gender-group" class="form-group hidden">
+                                <label for="gender">Gender</label>
+                                <select id="gender" name="gender">
+                                    <option value="female">Female</option>
+                                    <option value="male">Male</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <button id="login-button" class="btn btn-primary">Login</button>
+                                <button id="signup-button" class="btn btn-secondary">Sign Up</button>
+                                <button id="signup-submit-button" class="btn btn-primary hidden">Create Account</button>
+                                <button id="signup-cancel-button" class="btn btn-secondary hidden">Cancel</button>
+                            </div>
+                        </div>
+
+                        <div id="profile-section" class="profile-section hidden">
+                            <h3>My Profile</h3>
+                            <p>Manage your profile information.</p>
+                            <div class="profile-header">
+                                <div class="avatar" aria-hidden="true">&#128100;</div>
+                                <div class="profile-info">
+                                    <h4 id="profile-username">User name</h4>
+                                    <p id="profile-email">user@email.com</p>
+                                </div>
+                            </div>
+                            <div class="profile-stats">
+                                <div class="stat">
+                                    <span class="stat-value" id="notes-count">0</span>
+                                    <span class="stat-label">Notes</span>
+                                </div>
+
+                                <div class="stat">
+                                    <span class="stat-value" id="events-count">0</span>
+                                    <span class="stat-label">Events</span>
+                                </div>
+                                <button id="logout-button" class="btn btn-danger">Logout</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="periods" class="tab-content hidden">
+                    <h3>Period Tracker</h3>
+                    <p>Track your cycle and receive a reminder three days before your expected period.</p>
+                    <div class="card period-card">
+                        <div class="period-input">
+                            <label for="last-period-date">Last period start date</label>
+                            <input id="last-period-date" type="date">
+                            <label for="cycle-length">Cycle length</label>
+                            <input id="cycle-length" type="number" min="21" max="45" value="28">
+                            <button id="save-period-button" class="btn btn-primary">Save Cycle</button>
+                        </div>
+                        <div id="period-result" class="period-result">Enter your last period start date.</div>
+                    </div>
+                </section>
+
+                <section id="notes" class="tab-content">
+                    <div class="notes-section">
+                        <h3>My Notes</h3>
+                        <div class="notes-card">
+                            <div class="notes-input">
+                                <input type="text" id="note-title" name="note-title" placeholder="Note Title">
+                                <select id="note-type" aria-label="Note type">
+                                    <option value="text">Text note</option>
+                                    <option value="list">Checklist</option>
+                                    <option value="drawing">Drawing</option>
+                                    <option value="voice">Voice message</option>
+                                </select>
+                                <div id="text-note-editor" class="note-editor">
+                                    <textarea id="note-content" placeholder="Write your note here..."></textarea>
+                                </div>
+                                <div id="list-note-editor" class="note-editor hidden">
+                                    <textarea id="note-list-content"
+                                        placeholder="Enter one checklist item per line..."></textarea>
+                                </div>
+                                <div id="drawing-note-editor" class="note-editor hidden">
+                                    <canvas id="note-canvas" width="700" height="260"
+                                        aria-label="Drawing note canvas"></canvas>
+                                    <button id="clear-canvas-button" type="button"
+                                        class="btn btn-secondary btn-small">Clear drawing</button>
+                                </div>
+                                <div id="voice-note-editor" class="note-editor hidden">
+                                    <button id="record-note-button" type="button" class="btn btn-secondary">Start
+                                        recording</button>
+                                    <span id="recording-status">No voice recording.</span>
+                                    <audio id="note-audio-preview" controls class="hidden"></audio>
+                                </div>
+                                <button id="add-note-button" class="btn btn-primary">Add Note</button>
+                            </div>
+                            <div id="notes-list" class="notes-list"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="events" class="tab-content">
+                    <h3>My Events</h3>
+                    <p>Manage your events and schedules.</p>
+                    <div class="card">
+                        <div class="event-input">
+                            <input type="text" id="event-title" name="event-title" placeholder="Event Title">
+                            <input type="datetime-local" id="event-datetime" name="event-datetime">
+                            <select id="event-category" name="event-category">
+                                <option value="work">Work</option>
+                                <option value="personal">Personal</option>
+                                <option value="birthday">Birthday</option>
+                                <option value="meeting">Meeting</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <label class="event-reminder-choice">
+                                <input type="checkbox" id="event-reminder-enabled">
+                                Remind me about this event
+                            </label>
+                            <button id="add-event-button" class="btn btn-primary">Add Event</button>
+                        </div>
+                        <div id="events-list" class="events-list"></div>
+                    </div>
+                </section>
+
+                <section id="medications" class="tab-content">
+                    <h3>Medication Tracker</h3>
+                    <p>Record each medicine, dosage, schedule, and course duration.</p>
+                    <div class="card">
+                        <div class="medication-input">
+                            <label for="medicine-for">Medication for</label>
+                            <select id="medicine-for" aria-label="Who the medication is for">
+                                <option value="self">Myself</option>
+                                <option value="other">Someone else</option>
+                            </select>
+                            <input id="medicine-person" type="text" placeholder="Person's name"
+                                aria-label="Person's name" class="hidden">
+                            <input id="medicine-name" type="text" placeholder="Medicine name"
+                                aria-label="Medicine name">
+                            <input id="medicine-dose" type="number" min="0.5" step="0.5"
+                                placeholder="Number of pills (min 0.5)" aria-label="Dose amount">
+                            <select id="medicine-unit" aria-label="Dose unit">
+                                <option value="pills">Pills</option>
+                                <option value="ml">Syrup (ml)</option>
+                                <option value="mg">mg</option>
+                            </select>
+                            <label for="medicine-frequency">How often?</label>
+                            <select id="medicine-frequency" aria-label="Medication frequency">
+                                <option value="1">Once daily</option>
+                                <option value="2">Twice daily</option>
+                                <option value="3">3 times daily</option>
+                                <option value="4">4 times daily</option>
+                            </select>
+                            <label for="medicine-start-time">Start time</label>
+                            <input id="medicine-start-time" type="time" aria-label="Medication start time">
+                            <label for="medicine-days">Number of days</label>
+                            <input id="medicine-days" type="number" min="1" placeholder="e.g. 5"
+                                aria-label="Number of medication days">
+                            <button id="add-medication-button" class="btn btn-primary">Add Medication</button>
+                        </div>
+                        <div id="medications-list" class="medications-list"></div>
+                    </div>
+                </section>
+
+            </main>
+
+        </div>
+
+        <footer class="site-footer">
+            <h3>Contact Us</h3>
+            <p>Need help with your Daily Hub? Reach us through any of the channels below.</p>
+            <div class="contact-links">
+                <a href="mailto:support@mydailyhub.com">support@mydailyhub.com</a>
+                <a href="tel:+15550123456">+1 (555) 012-3456</a>
+                <span>Mon-Fri, 9:00 AM-5:00 PM</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
